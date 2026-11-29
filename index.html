@@ -125,11 +125,14 @@ function render(){
  dd('#yr',yrs.map(y=>[y,y=='all'?'All years':y]),'yr');
  dd('#q',[['all','All quarters'],...[1,2,3,4].map(i=>[i,'Q'+i])],'q',()=>S.mo='all');
  dd('#mo',[['all','All months'],...MN.map((m,i)=>[i+1,m])],'mo',()=>S.q='all');
- dd('#nm',[['all','All members'],...D.nms.map((n,i)=>[i,n]).filter(x=>x[1]!='Others')],'nm');
  dd('#rem',[['all','All types'],...D.rems.map((r,i)=>[i,r])],'rem');
- $('#reset').hidden=[S.yr,S.q,S.mo,S.rem,S.nm].every(v=>v=='all');
  const tf=S.yr!='all'||S.q!='all'||S.mo!='all';
  const fy=ym=>(S.yr=='all'||ym.slice(0,4)==S.yr)&&(S.mo=='all'||+ym.slice(5)==S.mo)&&(S.q=='all'||Math.ceil(+ym.slice(5)/3)==S.q),fr=r=>S.rem=='all'||String(r)==S.rem,fn=r=>S.nm=='all'||String(r)==S.nm;
+ // Team member list = only people who have requests in the selected region + period
+ const av=new Set(D.A.filter(r=>fy(r[0])).map(r=>r[2]));
+ if(S.nm!='all'&&!av.has(+S.nm))S.nm='all';
+ dd('#nm',[['all','All members'],...D.nms.map((n,i)=>[i,n]).filter(x=>x[1]!='Others'&&av.has(x[0]))],'nm');
+ $('#reset').hidden=[S.yr,S.q,S.mo,S.rem,S.nm].every(v=>v=='all');
  const A=D.A.filter(r=>fy(r[0])&&fr(r[1])&&fn(r[2])),C=D.C.filter(r=>fy(r[0])&&fr(r[1])&&fn(r[2])),B=D.D.filter(r=>fy(r[0])&&fr(r[1])&&fn(r[2]));
  const N=A.reduce((s,r)=>s+r[3],0),W=A.reduce((s,r)=>s+r[4],0),DS=A.reduce((s,r)=>s+r[5],0),rate=pc(W,N);
  // gauge
