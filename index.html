@@ -97,11 +97,46 @@ footer{margin-top:32px;padding:30px 0 56px;border-top:1px solid var(--line);disp
 .sig.r{text-align:right}
 @media(max-width:600px){.sig.r{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Command Center look ===== */
+:root{--bg:#070b16;--panel:rgba(255,255,255,.055);--p2:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);--ink:#eaf0ff;--mut:#8b97b8;--a:#5b8cff;--ok:#2ee6a6;--amb:#ffb84d;--bad:#ff6b8a;--vol:#a45bff;--dlg:#0f1628}
+:root[data-theme=light]{--bg:#eef2fa;--panel:rgba(255,255,255,.85);--p2:rgba(25,40,80,.06);--line:rgba(25,40,80,.13);--ink:#141b2f;--mut:#5b6784;--ok:#0e9f6e;--amb:#d27a00;--bad:#d93a5e;--vol:#7c3aed;--dlg:#fff}
+body{font-family:"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,.big,.kpi b,.lead,.sig b{font-family:"Segoe UI",system-ui,sans-serif!important}
+.orb{position:fixed;width:460px;height:460px;border-radius:50%;filter:blur(110px);opacity:.35;z-index:-1;pointer-events:none;background:var(--a);top:-120px;left:-100px;animation:float 18s ease-in-out infinite alternate}
+.orb.o2{background:#a45bff;top:auto;left:auto;bottom:-120px;right:-80px;animation-delay:-8s}
+:root[data-theme=light] .orb{opacity:.16}
+@keyframes float{to{transform:translate(70px,50px) scale(1.15)}}
+h1{font-size:22px;letter-spacing:.5px}h1 b{color:var(--a)}
+.seg{background:none;border:0;gap:6px;flex-wrap:wrap;padding:0}
+.seg button{background:var(--panel);border:1px solid var(--line);border-radius:999px}
+.seg button.on{background:var(--a);border-color:var(--a);color:#fff;box-shadow:0 0 20px -4px var(--a)}
+.dd select,.msb,.tg,.btn{border-radius:12px}.dd>span{text-transform:uppercase;letter-spacing:1px}
+.dd select option{background:var(--dlg)}.msp{background:var(--dlg);border-radius:14px}
+.card{border-radius:20px;backdrop-filter:blur(10px)}
+.fbar{backdrop-filter:blur(14px)}
+.card h2{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:1.4px;font-weight:600}
+.card.hero{background:var(--panel);grid-template-columns:260px 1fr;border-radius:20px}
+.ringwrap{position:relative;display:grid;place-items:center}
+.ring{width:240px;height:240px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ring .rb{stroke:var(--p2)}.ring .fg{stroke:var(--a);stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1.4s ease-out;filter:drop-shadow(0 0 6px var(--a))}
+.ringtxt{position:absolute;text-align:center}.ringtxt small{display:block;color:var(--mut)}
+.big{font-size:46px;letter-spacing:0}
+.lead{font-size:clamp(20px,2.2vw,28px)}
+.kpi{--c:var(--a);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:20px;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--c) 24%,transparent),transparent 62%),var(--panel);transition:transform .3s,box-shadow .3s}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 18px 44px -16px var(--c)}
+.kpi.ok{--c:var(--a)}.kpi.bad{--c:var(--bad)}.kpi.amb{--c:var(--amb)}.kpi:last-child{--c:var(--vol)}
+.kpi b{display:block;font-size:30px;color:var(--c);text-shadow:0 0 30px color-mix(in srgb,var(--c) 60%,transparent)}
+.bar{height:10px}
+footer{justify-content:space-around;text-align:center}.sig.r{text-align:center}
+@media(max-width:1000px){.card.hero{grid-template-columns:1fr}}
 </style></head><body>
+<div class="orb"></div><div class="orb o2"></div>
 <div class="wrap">
 <header>
- <div class="brand"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="19" stroke="var(--line)" stroke-width="4"/><path d="M22 3a19 19 0 0 1 18 14" stroke="var(--ok)" stroke-width="4" stroke-linecap="round"/><path d="M22 12v10l7 4" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>
- <div><h1>CRS Response Clock</h1><p>Technical Office · requests released within the 2-day deadline</p></div></div>
+ <div class="brand">
+ <div><h1>⚡ CRS <b>Response Center</b></h1><p>Technical Office · requests released within the 2-day deadline</p></div></div>
  <div class="ctl"><span class="live"><i></i><span id="upd">Connecting…</span></span><div class="seg" id="reg"></div><div class="seg" id="th"></div></div>
 </header></div>
 <div class="fbar"><div class="wrap"><div class="filters">
@@ -111,8 +146,8 @@ footer{margin-top:32px;padding:30px 0 56px;border-top:1px solid var(--line);disp
  <button class="btn" id="reset" hidden>Clear filters</button></div></div></div>
 <div class="wrap"><main>
  <section class="card hero">
-  <div class="gauge"><svg viewBox="0 0 300 300"><g id="dial"></g><g id="needle"><polygon points="150,146 236,150 150,154" fill="var(--ink)"/></g><circle cx="150" cy="150" r="9" fill="var(--ink)"/><circle cx="150" cy="150" r="3.5" fill="var(--bg)"/></svg>
-   <div class="c"><div class="big" id="pct">0%</div><small>released in ≤ 2 days</small></div></div>
+  <div class="ringwrap"><svg class="ring" viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="54"/><circle class="fg" id="fg" cx="60" cy="60" r="54"/></svg>
+   <div class="ringtxt"><div class="big" id="pct">0%</div><small>released in ≤ 2 days</small></div></div>
   <div><p class="lead" id="lead"></p><div class="chip" id="chip" hidden></div><div class="kpis" id="kpis"></div></div>
  </section>
  <section class="card s12"><h2>Monthly response rate</h2><p class="sub">Line = % released within 2 days · bars = requests received. Click a month to focus the dashboard on it.</p>
@@ -181,12 +216,7 @@ function render(){
  const useC=S.cus.length||LT.length,SRC=useC?D.C.filter(r=>S.cus.length?fc(r[3]):!LS.has(r[3])).map(r=>[r[0],r[1],r[2],r[4],r[5],r[6]||0]):D.A;
  const A=SRC.filter(r=>fy(r[0])&&fr(r[1])&&fn(r[2])),C=D.C.filter(r=>fy(r[0])&&fr(r[1])&&fn(r[2])&&(S.cus.length||!LS.has(r[3])));
  const N=A.reduce((s,r)=>s+r[3],0),W=A.reduce((s,r)=>s+r[4],0),DS=A.reduce((s,r)=>s+r[5],0),rate=pc(W,N);
- // gauge
- let d=arc(80,85,'var(--bad)')+arc(85,93,'var(--amb)')+arc(93,100,'var(--ok)');
- for(let v=80;v<=100;v++){const a=ang(v),p=P(a,134),q=P(a,v%5?139:145);d+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--mut)" stroke-width="${v%5?1:2}" opacity="${v%5?.5:.9}"/>`}
- [80,85,93,100].forEach(v=>{const p=P(ang(v),160);d+=`<text x="${p[0]}" y="${p[1]+4}" text-anchor="middle">${v}${v==93?' target':''}</text>`});
- $('#dial').innerHTML=d;
- requestAnimationFrame(()=>$('#needle').style.transform=`rotate(${N?ang(rate):135}deg)`);
+  requestAnimationFrame(()=>$('#fg').style.strokeDashoffset=339.3*(1-(N?rate:0)/100));
  $('#pct').textContent=rate.toFixed(1)+'%';$('#pct').style.color=N?col(rate):'var(--mut)';
  $('#lead').innerHTML=N?`<b>${fm(W)}</b> of ${fm(N)} requests in ${S.reg} left the office within 2 days. <i>${fm(N-W)}</i> ran late.`:'No data for this selection.';
  const M={};A.forEach(r=>{const m=M[r[0]]||(M[r[0]]=[0,0]);m[0]+=r[3];m[1]+=r[4]});
